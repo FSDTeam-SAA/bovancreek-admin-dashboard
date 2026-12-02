@@ -107,3 +107,49 @@ export const userAPI = {
   updateProfile: (data: FormData) =>
     apiClient.put("/users/update-profile", data),
 }
+
+// Schools APIs
+export const schoolsAPI = {
+  getAll: () => apiClient.get(`/schools?all=true`),
+  create: (data: any) => apiClient.post("/schools", data),
+  update: (id: string, data: any) => apiClient.put(`/schools/${id}`, data),
+  remove: (id: string) => apiClient.delete(`/schools/${id}`),
+}
+
+// Route passengers (children per stop, waiting list)
+export const routePassengersAPI = {
+  get: (routeId: string) => apiClient.get(`/routes/${routeId}/passengers`),
+}
+
+// Minibus booking requests (approve / reject / waiting list)
+export const bookingRequestsAPI = {
+  list: (params: { status?: string; routeId?: string; schoolId?: string } = {}) => {
+    const q = new URLSearchParams()
+    Object.entries(params).forEach(([k, v]) => v && q.set(k, v))
+    return apiClient.get(`/scheduleBooking/admin/requests?${q.toString()}`)
+  },
+  approve: (id: string, adminNote?: string) =>
+    apiClient.patch(`/scheduleBooking/admin/${id}/approve`, { adminNote }),
+  reject: (id: string, reason?: string) =>
+    apiClient.patch(`/scheduleBooking/admin/${id}/reject`, { reason }),
+  waitlist: (id: string, adminNote?: string) =>
+    apiClient.patch(`/scheduleBooking/admin/${id}/waitlist`, { adminNote }),
+  cancel: (id: string) => apiClient.patch(`/scheduleBooking/${id}/cancel`),
+}
+
+// New pickup point requests from parents
+export const pickupRequestsAPI = {
+  list: (status = "pending") => apiClient.get(`/pickup-requests?status=${status}`),
+  review: (id: string, data: any) => apiClient.patch(`/pickup-requests/${id}`, data),
+}
+
+// Journeys (driver runs)
+export const journeysAPI = {
+  list: (date?: string, status?: string) => {
+    const q = new URLSearchParams()
+    if (date) q.set("date", date)
+    if (status) q.set("status", status)
+    return apiClient.get(`/journeys?${q.toString()}`)
+  },
+  get: (id: string) => apiClient.get(`/journeys/${id}`),
+}

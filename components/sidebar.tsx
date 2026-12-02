@@ -14,6 +14,10 @@ import {
   Menu,
   X,
   UserCircle,
+  School,
+  ClipboardCheck,
+  MapPinPlus,
+  Bus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -21,10 +25,14 @@ import Image from "next/image";
 
 const menuItems = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
-  { label: "Passenger Bookings", icon: Users, href: "/dashboard/bookings" },
+  { label: "Booking Requests", icon: ClipboardCheck, href: "/dashboard/booking-requests" },
+  { label: "Journeys", icon: Bus, href: "/dashboard/journeys" },
+  { label: "Routes", icon: Route, href: "/dashboard/routes" },
+  { label: "Schools", icon: School, href: "/dashboard/schools" },
+  { label: "Pickup Requests", icon: MapPinPlus, href: "/dashboard/pickup-requests" },
   { label: "Vehicle List", icon: Car, href: "/dashboard/vehicles" },
   { label: "Driver List", icon: UserCircle, href: "/dashboard/drivers" },
-  { label: "Routes", icon: Route, href: "/dashboard/routes" },
+  { label: "Passenger Bookings", icon: Users, href: "/dashboard/bookings" },
   { label: "Parent List", icon: Users, href: "/dashboard/parents" },
   { label: "Payment History", icon: CreditCard, href: "/dashboard/payments" },
 ];
@@ -145,7 +153,10 @@ export function Sidebar() {
         <nav className="bg-white rounded-[32px] p-4 shadow-sm flex-1 overflow-y-auto">
           <ul className="space-y-2">
             {menuItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/dashboard"
+                  ? pathname === item.href
+                  : pathname === item.href || pathname.startsWith(item.href + "/");
               const Icon = item.icon;
 
               return (
